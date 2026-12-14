@@ -1,0 +1,52 @@
+[project]
+name = "active-environment-design"
+version = "0.1.0"
+description = "Active environment design for discovering agent mechanisms from behavior: designed gridworld levels, Bayesian program inference and LLM-proposed hypotheses, in JAX."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    "jax>=0.11",
+    "flax>=0.12",
+    "optax>=0.2.4",
+    "chex>=0.1.87",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "imageio>=2.35",
+    "radon>=6.0",
+    "wandb>=0.19",
+]
+
+[project.optional-dependencies]
+# NVIDIA GPUs (CUDA 12). For other accelerators see https://docs.jax.dev/en/latest/installation.html
+cuda12 = ["jax[cuda12]"]
+
+[dependency-groups]
+dev = ["ruff>=0.8", "pre-commit>=4.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E731",  # small lambdas are used as local callables inside jitted code
+    "B023",  # closures over loop variables are bound through default arguments where it matters
+    "B905",  # zip() over pytrees of equal length; strict= adds nothing inside traced code
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/analysis/overview.py" = ["E501"]  # inline SVG markup
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]

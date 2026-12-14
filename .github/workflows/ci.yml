@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install (CPU JAX, locked versions)
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Import every module
+        run: >
+          uv run python -c "import importlib, pkgutil, src;
+          [importlib.import_module(m.name) for m in pkgutil.walk_packages(src.__path__, 'src.')]"

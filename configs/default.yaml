@@ -1,0 +1,31 @@
+# Hyperparameters shared by every experiment module.
+
+# Environment
+grid_size: 9
+horizon: 40
+
+# Experiment loop
+budget: 15
+passive_seeds: 1
+
+# Adaptive-tempering parameter SMC
+smc_n_particles: 64
+smc_eval_particles: 8
+smc_rejuv_steps: 3
+smc_max_rungs: 15
+smc_ess_target: 0.6
+occam_lambda: 2.0
+
+# QD-ACCEL level search
+accel_pop_size: 64
+accel_generations: 15
+accel_rollouts: 4
+
+# M-open hypothesis expansion
+mopen_tau_e: 0.65
+mopen_max_expansions: 3
+llm_temperature: 0.3
+
+# Weights & Biases logging (set WANDB_API_KEY, or WANDB_MODE=offline / disabled; see the README).
+wandb_project: epistemic-ued
+wandb_entity: null
